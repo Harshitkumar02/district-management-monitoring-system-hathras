@@ -1,0 +1,356 @@
+.login {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #f6f7f8;
+}
+.loginbar,
+.topbar,
+.loginfoot,
+.workfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.loginbar {
+  min-height: 80px;
+  padding: 15px clamp(24px, 5vw, 100px);
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--navy);
+}
+.brand-mark {
+  width: 43px;
+  height: 43px;
+}
+.brandtype {
+  font-size: 1.05rem;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  font-weight: 750;
+}
+.brandtype small {
+  display: block;
+  letter-spacing: 0.025em;
+  font-weight: 500;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.mastoffice {
+  margin-right: auto;
+  padding-left: 23px;
+  border-left: 1px solid #cbd5df;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.loginbody {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
+  margin: auto;
+  width: min(1280px, 100%);
+  padding: clamp(20px, 3.4vw, 52px);
+  gap: clamp(28px, 4vw, 70px);
+  align-items: stretch;
+}
+.loginposter {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 17px;
+  min-height: clamp(570px, 72vh, 800px);
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: flex-end;
+}
+.posterart {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 49% 36%;
+  z-index: -2;
+}
+.loginposter:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #0f253707 0%,
+    #0f25370a 20%,
+    #0f2537c9 50%,
+    #0f2537fc 88%
+  );
+  z-index: -1;
+}
+.postertext {
+  padding: clamp(24px, 3vw, 48px);
+  width: 100%;
+}
+.postertext h1 {
+  font-size: clamp(2rem, 3.3vw, 3.55rem);
+  line-height: 1.07;
+  letter-spacing: -0.054em;
+}
+.postertext h1 em {
+  display: block;
+  color: #eed393;
+  font-weight: 500;
+  font-family: Georgia, serif;
+  letter-spacing: -0.06em;
+  font-size: 1.15em;
+}
+.posterstats {
+  display: grid;
+  grid-template-columns: 0.85fr 1.22fr 1.1fr;
+  gap: 12px;
+  border-top: 1px solid #ffffff48;
+  padding-top: 20px;
+  margin-top: 32px;
+}
+.posterstats strong {
+  display: block;
+  font-weight: 550;
+  font-size: 1.52rem;
+}
+.posterstats span {
+  color: #d5dfe4;
+  font-size: 0.78rem;
+}
+.loginform {
+  align-self: center;
+  padding: 22px 0;
+}
+.logininner {
+  width: min(100%, 405px);
+  margin: auto;
+}
+.loginicon {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  background: #e3efed;
+  border: 1px solid #cbdedb;
+  color: var(--tealdark);
+  border-radius: 14px;
+  margin-bottom: 23px;
+}
+.loginicon svg {
+  width: 26px;
+  height: 26px;
+}
+.logininner h2 {
+  font-size: clamp(2rem, 2.6vw, 2.8rem);
+  letter-spacing: -0.054em;
+}
+.intro {
+  margin: 9px 0 24px;
+}
+.loginfoot,
+.workfoot {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.loginfoot {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding: 19px clamp(24px, 5vw, 100px);
+  background: #fff;
+}
+.workspace {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+#side {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+}
+.sidebrand {
+  color: white;
+  padding: 24px 18px 25px;
+  border-bottom: 1px solid #ffffff1c;
+}
+.sidebrand .brand-mark {
+  border: 1px solid #d6bc6d70;
+}
+.sidebrand small,
+.sidefoot small {
+  color: #b4c6d0;
+}
+.sidelabel {
+  font-size: 0.67rem;
+  letter-spacing: 0.14em;
+  font-weight: 700;
+  color: #a0b6c5;
+  text-transform: uppercase;
+  margin: 28px 24px 10px;
+}
+nav {
+  padding: 0 11px;
+  overflow: auto;
+}
+nav a {
+  color: #d8e2e9;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  margin: 3px 0;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  border-left: 3px solid transparent;
+}
+nav a:hover {
+  background: #ffffff0c;
+}
+nav a[aria-current] {
+  background: #204356;
+  color: white;
+  border-left-color: #dcc176;
+}
+.sidefoot {
+  margin-top: auto;
+  border-top: 1px solid #ffffff24;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 18px 13px;
+}
+.sidefoot strong,
+.sidefoot small {
+  display: block;
+  font-size: 0.77rem;
+}
+.sidefoot .iconbtn {
+  margin-left: auto;
+  color: #d1dee5;
+}
+.avatar {
+  border: 1px solid #4e6c7e;
+  color: #e0c77f;
+  border-radius: 50%;
+  background: #223b4d;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.workspacebody {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.topbar {
+  background: #fff;
+  min-height: 68px;
+  padding: 13px clamp(20px, 2.8vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.officebadge {
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+.officebadge b {
+  padding: 0 6px;
+  color: var(--gold);
+}
+#main:not(.loginbody) {
+  width: 100%;
+  max-width: 1700px;
+  padding: clamp(20px, 2.7vw, 48px);
+  margin: 0 auto;
+}
+.workfoot {
+  margin-top: auto;
+  padding: 18px clamp(20px, 2.7vw, 48px);
+  border-top: 1px solid var(--line);
+}
+.menubtn,
+.scrim {
+  display: none !important;
+}
+.pagehead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 23px;
+  gap: 18px;
+}
+.pagehead p {
+  margin-top: 8px;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 18px;
+}
+.panel,
+.metric {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.panel {
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+.panelhead {
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.panelhead h2 small {
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--bg);
+  font-size: 0.75rem;
+  vertical-align: middle;
+}
+.panelhead p {
+  font-size: 0.83rem;
+  margin-top: 3px;
+}
+.padded {
+  padding: 22px;
+}
+.panelhead select,
+.panelhead input {
+  width: auto;
+  max-width: 45%;
+  font-size: 0.82rem;
+}
+.padded p + p {
+  margin-top: 9px;
+}

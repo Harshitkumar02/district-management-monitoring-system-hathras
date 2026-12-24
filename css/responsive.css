@@ -1,0 +1,366 @@
+@media (min-width: 1650px) {
+  .workspace {
+    grid-template-columns: 266px minmax(0, 1fr);
+  }
+  .metric {
+    padding: 22px;
+  }
+  .loginbody {
+    max-width: 1450px;
+  }
+}
+@media (max-width: 1250px) {
+  .metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .metric {
+    padding: 15px 17px;
+  }
+  .metricicon {
+    float: right;
+  }
+  .metric p {
+    margin-top: 0;
+  }
+  .workspace {
+    grid-template-columns: 211px minmax(0, 1fr);
+  }
+  .panelhead {
+    padding: 16px;
+  }
+  .rankrow {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .split {
+    gap: 12px;
+  }
+  .checksteps {
+    grid-template-columns: 1fr 1fr;
+  }
+  .checksteps > div:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 1020px) {
+  .workspace {
+    display: block;
+  }
+  #side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 260px;
+    max-width: 83vw;
+    transform: translateX(-102%);
+    visibility: hidden;
+  }
+  .menubtn {
+    display: inline-flex !important;
+  }
+  .navopen #side {
+    transform: none;
+    visibility: visible;
+  }
+  .navopen .scrim {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    background: #0f25378f;
+    z-index: 19;
+    border: 0;
+  }
+  .topbar .officebadge {
+    margin-right: auto;
+  }
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .workspacebody {
+    min-height: 100dvh;
+  }
+  .loginbody {
+    gap: 30px;
+  }
+  .posterstats {
+    gap: 8px;
+  }
+  .posterstats span {
+    font-size: 0.7rem;
+  }
+  .loginposter {
+    min-height: 580px;
+  }
+  .postertext {
+    padding: 24px;
+  }
+  .loginfoot {
+    font-size: 0.7rem;
+  }
+}
+@media (max-width: 720px) {
+  .mastoffice {
+    display: none;
+  }
+  .loginbar {
+    min-height: 65px;
+    padding: 10px 18px;
+  }
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+  .brandtype {
+    font-size: 0.96rem;
+  }
+  .loginbody {
+    display: flex;
+    flex-direction: column;
+    margin: 0 auto;
+    padding: 17px;
+    gap: 18px;
+    max-width: 520px;
+  }
+  .loginposter {
+    min-height: 165px;
+    border-radius: 11px;
+  }
+  .posterart {
+    object-position: 50% 35%;
+  }
+  .loginposter:after {
+    background: linear-gradient(90deg, #0f2537f5 0%, #0f2537cb 50%, #0f253720 100%);
+  }
+  .postertext {
+    padding: 20px;
+  }
+  .postertext h1 {
+    font-size: 1.48rem;
+    line-height: 1.1;
+  }
+  .postertext h1 em {
+    font-size: 1.08em;
+  }
+  .postertext .eyebrow {
+    font-size: 0.57rem;
+    margin-bottom: 8px;
+  }
+  .posterstats {
+    display: none;
+  }
+  .loginform {
+    width: 100%;
+    padding: 4px 4px 16px;
+  }
+  .loginicon {
+    display: none;
+  }
+  .logininner {
+    width: 100%;
+  }
+  .logininner h2 {
+    font-size: 1.85rem;
+  }
+  .intro {
+    font-size: 0.87rem;
+    margin-bottom: 18px;
+  }
+  .loginfoot,
+  .workfoot {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .loginbar .environment {
+    font-size: 0.65rem;
+  }
+  .topbar {
+    padding: 10px 12px;
+    min-height: 58px;
+    gap: 8px;
+  }
+  .officebadge {
+    font-size: 0.76rem;
+  }
+  .topbar .environment {
+    font-size: 0;
+    gap: 0;
+    padding: 5px;
+  }
+  .pagehead {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .pagehead p {
+    font-size: 0.85rem;
+  }
+  .eyebrow {
+    font-size: 0.62rem;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .metric {
+    padding: 13px;
+  }
+  .metricicon {
+    float: none;
+    width: 27px;
+    height: 27px;
+  }
+  .metricicon .ico {
+    width: 16px;
+  }
+  .metric p {
+    margin-top: 7px;
+  }
+  .metric small {
+    font-size: 0.67rem;
+  }
+  .panelhead {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .panelhead select,
+  .panelhead input {
+    max-width: 100%;
+  }
+  .panelhead h2 {
+    font-size: 1.1rem;
+  }
+  .padded {
+    padding: 15px;
+  }
+  .checksteps,
+  .formgrid {
+    grid-template-columns: 1fr;
+  }
+  .checksteps > div:last-child {
+    grid-column: auto;
+  }
+  .quickgrid button,
+  .primary,
+  .secondary,
+  .textbtn,
+  .iconbtn,
+  .eye,
+  .quick summary,
+  .quickgrid button {
+    min-height: 44px;
+  }
+  .mapfoot {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .mapfoot select {
+    max-width: 100%;
+    width: 100%;
+  }
+  #gis {
+    height: 260px;
+  }
+  .tablewrap th,
+  .tablewrap td {
+    padding: 9px 10px;
+  }
+  .tablewrap table {
+    min-width: 530px;
+  }
+  .alerts button {
+    padding: 12px;
+    gap: 8px;
+  }
+  .rankrow {
+    gap: 6px;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+  }
+  .drawerbody,
+  .drawerhead {
+    padding: 18px;
+  }
+  .facts {
+    gap: 10px;
+  }
+  .receipt {
+    align-items: flex-start;
+  }
+  .receipt .pill {
+    white-space: normal;
+  }
+  .workfoot {
+    font-size: 0.68rem;
+  }
+  .checksteps .buttons button {
+    flex: 1;
+  }
+  .environment {
+    white-space: normal;
+  }
+}
+@media (max-width: 380px) {
+  #main:not(.loginbody) {
+    padding: 14px;
+  }
+  .loginbar {
+    padding: 9px 12px;
+  }
+  .officebadge {
+    font-size: 0.7rem;
+  }
+  .quickgrid {
+    grid-template-columns: 1fr;
+  }
+  .late {
+    font-size: 0.68rem;
+  }
+}
+@media print {
+  #side,
+  .topbar,
+  .workfoot,
+  .pagehead button,
+  .actionbox,
+  .drawerhead button,
+  button,
+  .skip,
+  .mapcard,
+  #notice {
+    display: none !important;
+  }
+  .workspace,
+  .workspacebody {
+    display: block;
+  }
+  .pagehead,
+  .panel,
+  .metric {
+    break-inside: avoid;
+  }
+  .metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  body:has(dialog[open]) #app {
+    display: none;
+  }
+  #drawer[open] {
+    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+  #drawer::backdrop {
+    background: transparent;
+  }
+  .drawerhead {
+    background: white;
+    color: black;
+  }
+  .drawerhead small {
+    color: #333;
+  }
+}
