@@ -721,3 +721,5 @@ figcaption {
 #notice.error {
   background: #852525;
 }
+
+.local-save-note { margin-top: 12px; font-size: .77rem; color: var(--muted); }

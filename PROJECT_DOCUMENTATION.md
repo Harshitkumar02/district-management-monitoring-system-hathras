@@ -14,7 +14,7 @@ There is no build step, npm install or remote authentication dependency. Leaflet
 
 ## Demo accounts
 
-All six interactive accounts use the demonstration password `Hathras@Demo26`. Enter the six-digit code `246810` when the manual login prompts for it. Quick-Fill completes the same mock login in one click. The remaining 94 directory entries illustrate staffing and office allocation.
+The six initial presentation accounts use the demonstration password `Hathras@Demo26`. Enter the six-digit code `246810` when the manual login prompts for it. Quick-Fill completes the same mock login in one click. The other 94 initial directory entries can be provisioned by setting a password.
 
 | Role | Office ID | Example duty | Simulated OTP |
 |---|---|---|---|
@@ -26,6 +26,16 @@ All six interactive accounts use the demonstration password `Hathras@Demo26`. En
 | Portal Administrator | AD-001 | Inspect the directory, view audit events and reset demo records | Yes |
 
 The 100 accounts represent 20 district nodal offices, 68 other office leads, nine PMU members, one DM and two administrators. An existing office lead holds the reviewer duty. Block and ULB leads are office accounts within the 88. The assigned officer is the named owner on a work record. These duties account for the eight role descriptions in the deck and the six sign-in personas in the brief.
+
+## Add an officer and give them access
+
+1. Sign in as **Portal Administrator**, open **User directory**, and select **Add user**.
+2. Enter the officer’s full name and a unique login ID (3–32 letters, digits or hyphens). Select one of the six roles, the reporting office and **Active** status.
+3. Enter a password of 12–128 characters or choose **Generate password**. Record it for private handoff before selecting **Create user**. The directory shows the resulting login status.
+4. Sign out. The officer enters that ID and password on the regular sign-in form. The assigned role controls the landing page and actions. Privileged roles also receive the existing demo OTP prompt.
+5. Select **Manage** on any directory row to change the role, office, status or password. IDs stay fixed so ATR authorship and audit references survive changes. A blank password field keeps an existing credential. Provision a row marked **Needs password** by setting a password. **Disabled** blocks subsequent login. Admins need a different admin to disable or demote their own account.
+
+Custom credentials use a per-account salt and PBKDF2 verifier via browser Web Crypto. Quick-Fill lists only original active presentation accounts that still use their original role and demonstration credentials. Custom accounts work within the same browser profile and origin. **Reset Demo Data** restores the initial directory and removes custom credentials. Account creation and changes appear in the audit log with actor, target, role, office and status. Password values are excluded.
 
 ## Five-minute meeting walkthrough
 
@@ -88,7 +98,7 @@ The 100 accounts represent 20 district nodal offices, 68 other office leads, nin
 | `js/works.js` | Work search and details, office updates, PDF attachments, tender and grievance registers, PMU queue, assignment and ATR decisions. |
 | `js/attendance.js` | Time, GPS and selfie collection, simulated positions, file/sample fallback, staff history and reviewer evidence. |
 | `js/inspections.js` | Site checklist, work reference, up to five photos, local drafts, network detection and sync receipts. |
-| `js/admin.js` | Searchable 100-account directory, audit viewer and confirmed demo reset. |
+| `js/admin.js` | Account creation, credential setup and replacement, role and office assignment, enable/disable controls, audit viewer and confirmed demo reset. |
 | `assets/mark.svg` | Original civic-building navigation mark. |
 | `assets/district-review.webp` | Local illustration from the supplied proposal, optimized for the sign-in screen. |
 | `assets/drain-before.webp`, `assets/drain-after.webp` | Simulated evidence generated with built-in ImageGen. The prompt requested two matching documentary views of a rural Uttar Pradesh lane showing two missing drain slabs and the same lane after repair, with no people or lettering. |
@@ -96,6 +106,10 @@ The 100 accounts represent 20 district nodal offices, 68 other office leads, nin
 | `PROJECT_DOCUMENTATION.md`, `API_BACKEND_SPEC.md` | Presentation/run guide and implementation contract. |
 
 ## Persistence, sync and access boundaries
+
+Return to the same portal address in the same browser profile to resume exploring your saved demo, including your custom officer accounts and work records. Signing out ends the login session and keeps those records on the device. Other people using separate browser profiles or devices have separate demos. People sharing one profile share its demo database and see records according to their signed-in role.
+
+Each successful database save refreshes a first-party cookie containing the local save timestamp. The sign-in screen displays it in IST. The cookie lasts 30 days from the last save, uses SameSite=Lax and the portal directory path, and sets Secure on HTTPS. Its expiry or deletion leaves the local database intact. The cookie carries no credentials, photos or record contents. Clearing site storage, closing a private browsing session, browser eviction or using **Reset Demo Data** can remove demo entries.
 
 The first read initializes `hathras.dmpmu.demo.v1` for the current origin. All views read and mutate domain records through async API functions. The simulated store takes a fresh snapshot after approximately 90–190 ms of latency and commits each validated change in one write. Web Locks serialize same-origin tabs where supported. Row versions detect stale forms. The session expires after eight hours. Local sign-out clears the session across tabs. Another browser, port or device starts a separate demonstration.
 

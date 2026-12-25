@@ -1,4 +1,4 @@
-import { transaction } from "./store.js";
+import { transaction, lastSavedHere } from "./store.js";
 import { seed, roles, demoIds, areas, depts, day } from "./seed-data.js";
 
 const now = () => new Date().toISOString();
@@ -224,22 +224,47 @@ function updateFields(p) {
     document: documentValue(p.document),
   };
 }
+async function passwordRecord(password, salt = crypto.getRandomValues(new Uint8Array(16))) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(password),
+    "PBKDF2",
+    false,
+    ["deriveBits"],
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt, iterations: 600000 },
+    key,
+    256,
+  );
+  return { salt: Array.from(salt), hash: btoa(String.fromCharCode(...new Uint8Array(bits))) };
+}
+function legacyLogin(user) {
+  return demoIds[user.role] === user.id;
+}
 export const api = {
+  async lastLocalSave() {
+    return lastSavedHere();
+  },
   async demoAccounts() {
-    return Object.entries(demoIds).map(([role, id]) => ({ id, role, label: roles[role] }));
+    return transaction((db) =>
+      db.users
+        .filter((u) => u.active && legacyLogin(u) && !db.credentials?.[u.id])
+        .map((u) => ({ id: u.id, role: u.role, label: roles[u.role] })),
+    );
   },
   async login({ id, password, otp }) {
+    const loginId = String(id).trim().toUpperCase();
+    const credential = await transaction((db) => db.credentials?.[loginId]);
+    const candidate =
+      credential && (await passwordRecord(password, new Uint8Array(credential.salt)));
     return transaction((db) => {
-      const u = db.users.find(
-        (x) =>
-          x.id === String(id).trim().toUpperCase() &&
-          x.active &&
-          Object.values(demoIds).includes(x.id),
-      );
-      requireValue(
-        u && password === "Hathras@Demo26",
-        "Office ID or password was not accepted.",
-      );
+      const u = db.users.find((x) => x.id === loginId && x.active);
+      const stored = db.credentials?.[loginId];
+      const valid = stored
+        ? candidate?.hash === stored.hash
+        : u && legacyLogin(u) && password === "Hathras@Demo26";
+      requireValue(u && valid, "Office ID or password was not accepted.");
       if (["dm", "pmu", "admin", "reviewer"].includes(u.role) && otp !== "246810") {
         if (otp) fail("The demo OTP is 246810.");
         return { requiresOtp: true };
@@ -692,8 +717,96 @@ export const api = {
       true,
     );
   },
+  async saveAccount(existingId, p) {
+    const actor = await allowed(["admin"], (_db, u) => u.id);
+    const password = p.password ?? "";
+    requireValue(
+      typeof password === "string" &&
+        (!password || (password.length >= 12 && password.length <= 128)),
+      "Use a password of 12 to 128 characters.",
+    );
+    const credential = password ? await passwordRecord(password) : null;
+    return allowed(
+      ["admin"],
+      (db, u) => {
+        requireValue(actor === u.id, "Session changed. Reopen the form.");
+        const id = textValue(existingId ?? p.id, "login ID", 32).toUpperCase();
+        requireValue(
+          /^[A-Z0-9][A-Z0-9-]{2,31}$/.test(id),
+          "Use 3–32 letters, digits or hyphens for the login ID.",
+        );
+        const target = db.users.find((row) => row.id === id);
+        if (existingId) {
+          requireValue(target, "Account unavailable.");
+          requireValue(
+            (target.version ?? 0) === p.version,
+            "Account changed. Reopen the form.",
+          );
+        } else requireValue(!target, "This login ID already exists.");
+        requireValue(Object.hasOwn(roles, p.role), "Choose a valid role.");
+        const office = db.offices.find((o) => o.id === p.office);
+        requireValue(office, "Choose an existing office.");
+        requireValue(typeof p.active === "boolean", "Choose an account status.");
+        requireValue(
+          u.id !== id || (p.active && p.role === "admin"),
+          "Use another administrator to change your own access.",
+        );
+        const hasLogin =
+          target && (db.credentials?.[id] || (legacyLogin(target) && target.role === p.role));
+        requireValue(
+          credential || hasLogin || (target && !p.active),
+          "Set a password to enable this login.",
+        );
+        const name = textValue(p.name, "display name", 100);
+        const group =
+          { dm: "District Magistrate", admin: "Administration", pmu: "PMU", field: "PMU" }[
+            p.role
+          ] ?? office.group;
+        const account = {
+          ...target,
+          id,
+          name,
+          role: p.role,
+          office: office.id,
+          group,
+          active: p.active,
+          scheduled:
+            ["field", "nodal"].includes(p.role) &&
+            (target?.role === p.role ? target.scheduled : true),
+          version: (target?.version ?? 0) + 1,
+        };
+        if (target?.role !== p.role) delete account.duty;
+        if (target) Object.assign(target, account);
+        else db.users.push(account);
+        if (credential) {
+          db.credentials ??= {};
+          db.credentials[id] = credential;
+        }
+        event(
+          db,
+          u,
+          id,
+          existingId ? "Account updated" : "Account created",
+          roles[p.role] +
+            " · " +
+            office.id +
+            " · " +
+            (p.active ? "Active" : "Disabled") +
+            (credential ? " · Password set" : ""),
+        );
+        return account;
+      },
+      true,
+    );
+  },
   async directory() {
-    return allowed(["admin"], (db) => ({ users: db.users, offices: db.offices }));
+    return allowed(["admin"], (db) => ({
+      users: db.users.map((u) => ({
+        ...u,
+        loginReady: Boolean(db.credentials?.[u.id] || legacyLogin(u)),
+      })),
+      offices: db.offices,
+    }));
   },
   async audit() {
     return allowed(["admin"], (db) => db.audit.slice().reverse());
@@ -708,7 +821,10 @@ export const api = {
         const offset = history.length;
         fresh.audit.forEach((e) => (e.id = uid("EV")));
         Object.assign(db, fresh, {
-          session,
+          session: fresh.users.some((a) => a.id === u.id && a.role === "admin")
+            ? session
+            : null,
+          credentials: {},
           fieldModes: {},
           auditOffset: offset,
           audit: history.concat(fresh.audit),
